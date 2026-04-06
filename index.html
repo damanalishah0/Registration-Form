@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 500px;
+    }
+    h2 { text-align: center; margin-bottom: 20px; color: #333; }
+    .row { display: flex; gap: 10px; margin-bottom: 15px; }
+    input, select, textarea {
+      width: 50%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+      transition: border 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #007bff; outline: none; }
+    textarea { width: 100%; height: 60px; }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      margin-bottom: 10px;
+      transition: background 0.3s;
+    }
+    #registerForm button { background: #28a745; }
+    #registerForm button:hover { background: #218838; }
+    #goLogin { background: #007bff; }
+    #goLogin:hover { background: #0069d9; }
+    span { line-height: 32px; }
+    label { margin-right: 10px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Registration Form</h2>
+  <form id = "registerForm">
+
+    <div class="row">
+      <select id="country">
+        <option value="">Country</option>
+        <option>Pakistan</option>
+      </select>
+      <input type="text" id="city" placeholder="City">
+    </div>
+
+    <div class="row">
+      <select id="course">
+        <option value="">Course</option>
+        <option>Web Dev</option>
+      </select>
+      <input type="text" id="qualification" placeholder="Qualification">
+    </div>
+
+    <div class="row">
+      <input type="text" id="fullName" placeholder="Full Name">
+      <input type="text" id="fatherName" placeholder="Father Name">
+    </div>
+
+    <div class="row">
+      <input type="email" id="email" placeholder="Email">
+      <input type="text" id="phone" placeholder="Phone">
+    </div>
+
+    <div class="row">
+      <input type="password" id="password" placeholder="Password">
+      <input type="password" id="confirmPassword" placeholder="Confirm Password">
+    </div>
+
+    <div class="row">
+      <textarea id="address" placeholder="Address"></textarea>
+    </div>
+
+    <div class="row">
+      <span>Do you have a Laptop?</span>
+      <div>
+        <label><input type="radio" name="laptop" value="Yes"> Yes</label>
+        <label><input type="radio" name="laptop" value="No"> No</label>
+      </div>
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+</div>
+
+<script>
+let form = document.getElementById("registerForm");
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let requiredFields = ["fullName","email","password","confirmPassword"];
+  for(let i=0;i<requiredFields.length;i++){
+    if(document.getElementById(requiredFields[i]).value.trim()===""){
+      alert("Please fill all required fields");
+      return;
+    }
+  }
+
+  let password = document.getElementById("password").value;
+  let confirm = document.getElementById("confirmPassword").value;
+  if(password !== confirm){
+    alert("Password does not match");
+    return;
+  }
+
+  let email = document.getElementById("email").value;
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+  if(users.find(u => u.email === email)){
+    alert("Email already registered");
+    return;
+  }
+
+  let laptop = document.querySelector('input[name="laptop"]:checked');
+
+  let user = {
+    country: document.getElementById("country").value,
+    city: document.getElementById("city").value,
+    course: document.getElementById("course").value,
+    qualification: document.getElementById("qualification").value,
+    fullName: document.getElementById("fullName").value,
+    fatherName: document.getElementById("fatherName").value,
+    email: email,
+    phone: document.getElementById("phone").value,
+    password: password,
+    address: document.getElementById("address").value,
+    laptop: laptop ? laptop.value : ""
+  };
+
+  users.push(user);
+  localStorage.setItem("users", JSON.stringify(users));
+
+  alert("Registration Successful");
+  form.reset();
+  window.location.href = "login.html";
+});
+
+
+</script>
+
+</body>
+</html>
